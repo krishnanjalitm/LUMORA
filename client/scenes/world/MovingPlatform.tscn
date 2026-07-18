@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://moving_platform"]
+
+[ext_resource type="Script" path="res://scripts/world/MovingPlatform.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solid"]
+size = Vector2(120, 18)
+
+; ── Root: AnimatableBody2D ────────────────────────────────────────────────────
+[node name="MovingPlatform" type="AnimatableBody2D" groups=["platform"]]
+script = ExtResource("1")
+speed = 90.0
+wait_time = 0.5
+pattern = 1
+auto_start = true
+collision_layer = 32
+collision_mask = 0
+sync_to_physics = true
+
+; ── Solid collision ───────────────────────────────────────────────────────────
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_solid")
+
+; ── Platform visual ───────────────────────────────────────────────────────────
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.55, 0.45, 0.9, 1.0)
+
+; ── Glowing edge line ────────────────────────────────────────────────────────
+[node name="EdgeGlow" type="Line2D" parent="."]
+width = 3.0
+default_color = Color(0.75, 0.6, 1.0, 0.8)
+points = PackedVector2Array(-60, -8, 60, -8)
+
+; ── Dust particles when moving ───────────────────────────────────────────────
+[node name="DustParticles" type="GPUParticles2D" parent="."]
+emitting = true
+amount = 6
+lifetime = 0.6
+randomness = 0.5
+direction = Vector2(0, 1)
+position = Vector2(0, 9)

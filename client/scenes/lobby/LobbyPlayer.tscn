@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3 uid="uid://lobby_player"]
+
+[ext_resource type="Script" path="res://scripts/lobby/LobbyPlayer.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/AnimatedButton.gd" id="2"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1"]
+radius = 18.0
+height = 52.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1"]
+radius = 70.0
+
+[node name="LobbyPlayer" type="CharacterBody2D"]
+script = ExtResource("1")
+collision_layer = 2
+collision_mask = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_1")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="Body" type="Polygon2D" parent="Visuals"]
+color = Color(0.3, 0.5, 0.95, 1)
+polygon = PackedVector2Array(-14, -44, 14, -44, 18, 0, -18, 0)
+
+[node name="Head" type="Polygon2D" parent="Visuals"]
+color = Color(0.9, 0.75, 0.65, 1)
+polygon = PackedVector2Array(-12, -70, 12, -70, 14, -44, -14, -44)
+
+[node name="Eyes" type="Polygon2D" parent="Visuals/Head"]
+color = Color(0.15, 0.25, 0.85, 1)
+polygon = PackedVector2Array(-8, -62, -3, -62, -3, -58, -8, -58)
+
+[node name="Eyes2" type="Polygon2D" parent="Visuals/Head"]
+color = Color(0.15, 0.25, 0.85, 1)
+polygon = PackedVector2Array(3, -62, 8, -62, 8, -58, 3, -58)
+
+[node name="Hair" type="Polygon2D" parent="Visuals/Head"]
+color = Color(0.15, 0.12, 0.22, 1)
+polygon = PackedVector2Array(-14, -72, 14, -72, 12, -68, -12, -68)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+autoplay = "idle"
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 7
+
+[node name="InteractCollision" type="CollisionShape2D" parent="InteractArea"]
+shape = SubResource("CircleShape2D_1")
+
+[node name="NameLabel" type="Label" parent="."]
+offset_top = -92.0
+offset_bottom = -72.0
+offset_left = -60.0
+offset_right = 60.0
+horizontal_alignment = 1
+text = "Guardian"
+theme_override_font_sizes/font_size = 12
+
+[node name="EmoteBubble" type="Node2D" parent="."]
+position = Vector2(0, -100)
+visible = false
+
+[node name="BubblePanel" type="Panel" parent="EmoteBubble"]
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+
+[node name="EmoteIcon" type="Label" parent="EmoteBubble"]
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "👋"
+theme_override_font_sizes/font_size = 18

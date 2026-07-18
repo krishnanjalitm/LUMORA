@@ -1,0 +1,60 @@
+[gd_scene load_steps=2 format=3 uid="uid://friends_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/FriendsScreen.gd" id="1"]
+
+[node name="FriendsScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.1
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.95
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="Tabs" type="TabContainer" parent="Panel"]
+offset_left = 0.0
+offset_top = 44.0
+offset_right = 0.0
+offset_bottom = 0.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Online" type="VBoxContainer" parent="Panel/Tabs"]
+[node name="BadgeLabel" type="Label" parent="Panel/Tabs/Online"]
+text = "0"
+[node name="Scroll" type="ScrollContainer" parent="Panel/Tabs/Online"]
+size_flags_vertical = 3
+[node name="List" type="VBoxContainer" parent="Panel/Tabs/Online/Scroll"]
+size_flags_horizontal = 3
+
+[node name="AllFriends" type="VBoxContainer" parent="Panel/Tabs"]
+[node name="Scroll" type="ScrollContainer" parent="Panel/Tabs/AllFriends"]
+size_flags_vertical = 3
+[node name="List" type="VBoxContainer" parent="Panel/Tabs/AllFriends/Scroll"]
+size_flags_horizontal = 3
+
+[node name="Requests" type="VBoxContainer" parent="Panel/Tabs"]
+[node name="Scroll" type="ScrollContainer" parent="Panel/Tabs/Requests"]
+size_flags_vertical = 3
+[node name="List" type="VBoxContainer" parent="Panel/Tabs/Requests/Scroll"]
+size_flags_horizontal = 3
+
+[node name="Find" type="VBoxContainer" parent="Panel/Tabs"]
+[node name="SearchBar" type="HBoxContainer" parent="Panel/Tabs/Find"]
+[node name="Edit" type="LineEdit" parent="Panel/Tabs/Find/SearchBar"]
+size_flags_horizontal = 3
+placeholder_text = "Search by name…"
+[node name="Btn" type="Button" parent="Panel/Tabs/Find/SearchBar"]
+text = "Search"
+[node name="Scroll" type="ScrollContainer" parent="Panel/Tabs/Find"]
+size_flags_vertical = 3
+[node name="Results" type="VBoxContainer" parent="Panel/Tabs/Find/Scroll"]
+size_flags_horizontal = 3

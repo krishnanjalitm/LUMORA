@@ -1,0 +1,104 @@
+[gd_scene load_steps=2 format=3 uid="uid://party_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/PartyScreen.gd" id="1"]
+
+[node name="PartyScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.1
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.95
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="Header" type="VBoxContainer" parent="Panel"]
+offset_left = 0.0
+offset_top = 44.0
+anchor_right = 1.0
+offset_bottom = 130.0
+
+[node name="RoomCodeLabel" type="Label" parent="Panel/Header"]
+text = "Code: ——"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+add_theme_color_override("font_color", Color(0.5, 0.85, 1.0))
+
+[node name="ModeLabel" type="Label" parent="Panel/Header"]
+text = "Mode: ?"
+horizontal_alignment = 1
+
+[node name="MapLabel" type="Label" parent="Panel/Header"]
+text = "Map: ?"
+horizontal_alignment = 1
+add_theme_color_override("font_color", Color(0.65, 0.75, 0.9))
+
+[node name="MembersList" type="VBoxContainer" parent="Panel"]
+offset_left = 16.0
+offset_top = 138.0
+anchor_right = 1.0
+offset_right = -320.0
+offset_bottom = 450.0
+
+[node name="BottomRow" type="HBoxContainer" parent="Panel"]
+offset_left = 16.0
+offset_top = 460.0
+anchor_right = 1.0
+offset_right = -320.0
+offset_bottom = 510.0
+alignment = 1
+
+[node name="ReadyBtn" type="Button" parent="Panel/BottomRow"]
+custom_minimum_size = Vector2(140, 0)
+text = "Ready!"
+add_theme_color_override("font_color", Color(0.2, 0.9, 0.4))
+theme_override_font_sizes/font_size = 16
+
+[node name="LeaveBtn" type="Button" parent="Panel/BottomRow"]
+custom_minimum_size = Vector2(120, 0)
+text = "Leave Party"
+add_theme_color_override("font_color", Color(1.0, 0.35, 0.35))
+
+[node name="StartBtn" type="Button" parent="Panel/BottomRow"]
+custom_minimum_size = Vector2(160, 0)
+text = "▶ Start Match"
+add_theme_color_override("font_color", Color(1.0, 0.9, 0.3))
+theme_override_font_sizes/font_size = 16
+visible = false
+
+[node name="ChatArea" type="VBoxContainer" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -306.0
+offset_top = 44.0
+offset_right = -8.0
+offset_bottom = -8.0
+
+[node name="ChatTitle" type="Label" parent="Panel/ChatArea"]
+text = "Party Chat"
+theme_override_font_sizes/font_size = 14
+add_theme_color_override("font_color", Color(0.6, 0.75, 0.9))
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/ChatArea"]
+size_flags_vertical = 3
+
+[node name="Messages" type="VBoxContainer" parent="Panel/ChatArea/Scroll"]
+size_flags_horizontal = 3
+
+[node name="InputRow" type="HBoxContainer" parent="Panel/ChatArea"]
+
+[node name="Edit" type="LineEdit" parent="Panel/ChatArea/InputRow"]
+size_flags_horizontal = 3
+placeholder_text = "Type a message…"
+
+[node name="SendBtn" type="Button" parent="Panel/ChatArea/InputRow"]
+text = "Send"

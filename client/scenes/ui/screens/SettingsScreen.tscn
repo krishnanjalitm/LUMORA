@@ -1,0 +1,134 @@
+[gd_scene load_steps=2 format=3 uid="uid://settings_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/SettingsScreen.gd" id="1"]
+
+[node name="SettingsScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.1
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.95
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="ApplyBtn" type="Button" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -120.0
+offset_bottom = 36.0
+text = "Apply"
+add_theme_color_override("font_color", Color(0.4, 0.9, 0.5))
+
+[node name="Tabs" type="TabContainer" parent="Panel"]
+offset_left = 0.0
+offset_top = 44.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -8.0
+
+[node name="Audio" type="ScrollContainer" parent="Panel/Tabs"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Tabs/Audio"]
+size_flags_horizontal = 3
+
+[node name="MasterRow" type="HBoxContainer" parent="Panel/Tabs/Audio/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Audio/VBox/MasterRow"]
+text = "Master Volume"
+custom_minimum_size = Vector2(160, 0)
+[node name="Slider" type="HSlider" parent="Panel/Tabs/Audio/VBox/MasterRow"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 100.0
+
+[node name="MusicRow" type="HBoxContainer" parent="Panel/Tabs/Audio/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Audio/VBox/MusicRow"]
+text = "Music"
+custom_minimum_size = Vector2(160, 0)
+[node name="Slider" type="HSlider" parent="Panel/Tabs/Audio/VBox/MusicRow"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 80.0
+
+[node name="SFXRow" type="HBoxContainer" parent="Panel/Tabs/Audio/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Audio/VBox/SFXRow"]
+text = "SFX"
+custom_minimum_size = Vector2(160, 0)
+[node name="Slider" type="HSlider" parent="Panel/Tabs/Audio/VBox/SFXRow"]
+size_flags_horizontal = 3
+min_value = 0.0
+max_value = 100.0
+value = 90.0
+
+[node name="Graphics" type="ScrollContainer" parent="Panel/Tabs"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Tabs/Graphics"]
+size_flags_horizontal = 3
+
+[node name="QualityRow" type="HBoxContainer" parent="Panel/Tabs/Graphics/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Graphics/VBox/QualityRow"]
+text = "Quality"
+custom_minimum_size = Vector2(160, 0)
+[node name="Select" type="OptionButton" parent="Panel/Tabs/Graphics/VBox/QualityRow"]
+
+[node name="VSyncRow" type="HBoxContainer" parent="Panel/Tabs/Graphics/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Graphics/VBox/VSyncRow"]
+text = "VSync"
+custom_minimum_size = Vector2(160, 0)
+[node name="Check" type="CheckBox" parent="Panel/Tabs/Graphics/VBox/VSyncRow"]
+
+[node name="FPSRow" type="HBoxContainer" parent="Panel/Tabs/Graphics/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Graphics/VBox/FPSRow"]
+text = "FPS Cap"
+custom_minimum_size = Vector2(160, 0)
+[node name="Select" type="OptionButton" parent="Panel/Tabs/Graphics/VBox/FPSRow"]
+
+[node name="MotionRow" type="HBoxContainer" parent="Panel/Tabs/Graphics/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Graphics/VBox/MotionRow"]
+text = "Reduce Motion"
+custom_minimum_size = Vector2(160, 0)
+[node name="Check" type="CheckBox" parent="Panel/Tabs/Graphics/VBox/MotionRow"]
+
+[node name="ParticlesRow" type="HBoxContainer" parent="Panel/Tabs/Graphics/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Graphics/VBox/ParticlesRow"]
+text = "Particles"
+custom_minimum_size = Vector2(160, 0)
+[node name="Check" type="CheckBox" parent="Panel/Tabs/Graphics/VBox/ParticlesRow"]
+button_pressed = true
+
+[node name="Gameplay" type="ScrollContainer" parent="Panel/Tabs"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Tabs/Gameplay"]
+size_flags_horizontal = 3
+
+[node name="ChatRow" type="HBoxContainer" parent="Panel/Tabs/Gameplay/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Gameplay/VBox/ChatRow"]
+text = "Chat Filter"
+custom_minimum_size = Vector2(160, 0)
+[node name="Check" type="CheckBox" parent="Panel/Tabs/Gameplay/VBox/ChatRow"]
+button_pressed = true
+
+[node name="LangRow" type="HBoxContainer" parent="Panel/Tabs/Gameplay/VBox"]
+[node name="L" type="Label" parent="Panel/Tabs/Gameplay/VBox/LangRow"]
+text = "Language"
+custom_minimum_size = Vector2(160, 0)
+[node name="Select" type="OptionButton" parent="Panel/Tabs/Gameplay/VBox/LangRow"]
+
+[node name="Account" type="VBoxContainer" parent="Panel/Tabs"]
+[node name="VBox" type="VBoxContainer" parent="Panel/Tabs/Account"]
+size_flags_horizontal = 3
+
+[node name="AccountInfo" type="Label" parent="Panel/Tabs/Account/VBox"]
+text = "Manage your account settings below."
+add_theme_color_override("font_color", Color(0.65, 0.7, 0.8))
+
+[node name="LogoutBtn" type="Button" parent="Panel/Tabs/Account/VBox"]
+text = "🚪 Log Out"
+custom_minimum_size = Vector2(0, 44)
+theme_override_font_sizes/font_size = 15

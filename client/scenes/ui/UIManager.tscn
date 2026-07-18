@@ -1,0 +1,36 @@
+[gd_scene load_steps=2 format=3 uid="uid://uimanager"]
+
+[ext_resource type="Script" path="res://scripts/ui/UIManager.gd" id="1"]
+
+[node name="UIManager" type="CanvasLayer"]
+script = ExtResource("1")
+layer = 10
+
+[node name="DimRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.52)
+visible = false
+
+[node name="ScreenContainer" type="Control" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Toast" type="PanelContainer" parent="."]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -80.0
+offset_right = 280.0
+offset_bottom = -40.0
+visible = false
+
+[node name="ToastLabel" type="Label" parent="Toast"]
+horizontal_alignment = 1
+vertical_alignment = 1
+text = ""
+theme_override_font_sizes/font_size = 15

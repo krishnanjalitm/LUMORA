@@ -1,0 +1,162 @@
+[gd_scene load_steps=15 format=3 uid="uid://player_controller"]
+
+[ext_resource type="Script" path="res://scripts/characters/PlayerController.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/characters/PlayerAnimator.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/characters/JetpackSystem.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/characters/GrappleHook.gd" id="4"]
+[ext_resource type="Shader" path="res://assets/shaders/LumoraCelShader.gdshader" id="5"]
+[ext_resource type="Shader" path="res://assets/shaders/LumoraOutlineShader.gdshader" id="6"]
+[ext_resource type="Script" path="res://scripts/combat/HealthSystem.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/combat/StatusEffectManager.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/weapons/WeaponSlot.gd" id="9"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_body"]
+radius = 14.0
+height = 52.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurtbox"]
+radius = 16.0
+height = 56.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_grapple_ray"]
+radius = 4.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cel"]
+shader = ExtResource("5")
+shader_parameter/shadow_color = Color(0.12, 0.08, 0.2, 1)
+shader_parameter/shadow_threshold = 0.35
+shader_parameter/rim_color = Color(0.6, 0.85, 1.0, 1)
+shader_parameter/saturation_boost = 0.25
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_outline"]
+shader = ExtResource("6")
+shader_parameter/outline_color = Color(0.05, 0.05, 0.1, 1)
+shader_parameter/outline_width = 2.0
+
+; ── Root: CharacterBody2D with PlayerController ──────────────────────────────
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+script = ExtResource("1")
+collision_layer = 2
+collision_mask = 1
+
+; Physics — floor detection
+floor_stop_on_slope = true
+floor_max_angle = 0.785398
+floor_snap_length = 12.0
+
+; ── Collision shape ─────────────────────────────────────────────────────────
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_body")
+position = Vector2(0, -26)
+
+; ── Visuals group (sprite + shader layers) ──────────────────────────────────
+[node name="Visuals" type="Node2D" parent="."]
+position = Vector2(0, -28)
+
+[node name="BodySprite" type="Sprite2D" parent="Visuals"]
+material = SubResource("ShaderMaterial_cel")
+; Placeholder color rect — replace with actual spritesheet in Phase 7
+texture_filter = 1
+centered = true
+
+[node name="OutlineSprite" type="Sprite2D" parent="Visuals"]
+material = SubResource("ShaderMaterial_outline")
+texture_filter = 1
+centered = true
+z_index = -1
+
+; ── Energy aura particles ────────────────────────────────────────────────────
+[node name="AuraParticles" type="GPUParticles2D" parent="Visuals"]
+emitting = true
+amount = 18
+lifetime = 0.8
+explosiveness = 0.0
+randomness = 0.5
+local_coords = false
+z_index = -2
+visibility_rect = Rect2(-24, -56, 48, 64)
+
+; ── PlayerAnimator ────────────────────────────────────────────────────────────
+[node name="PlayerAnimator" type="Node" parent="."]
+script = ExtResource("2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerAnimator"]
+
+; ── Wall detection raycasts ───────────────────────────────────────────────────
+[node name="RayLeft" type="RayCast2D" parent="."]
+enabled = true
+target_position = Vector2(-22, 0)
+collision_mask = 1
+position = Vector2(0, -26)
+
+[node name="RayRight" type="RayCast2D" parent="."]
+enabled = true
+target_position = Vector2(22, 0)
+collision_mask = 1
+position = Vector2(0, -26)
+
+[node name="RayCeiling" type="RayCast2D" parent="."]
+enabled = true
+target_position = Vector2(0, -44)
+collision_mask = 1
+position = Vector2(0, -26)
+
+; ── JetpackSystem ─────────────────────────────────────────────────────────────
+[node name="JetpackSystem" type="Node" parent="."]
+script = ExtResource("3")
+
+[node name="JetpackParticles" type="GPUParticles2D" parent="JetpackSystem"]
+emitting = false
+amount = 24
+lifetime = 0.4
+explosiveness = 0.0
+randomness = 0.7
+direction = Vector2(0, 1)
+gravity = Vector2(0, -20)
+position = Vector2(0, -4)
+z_index = -1
+
+; ── GrappleHook ───────────────────────────────────────────────────────────────
+[node name="GrappleHook" type="Node2D" parent="."]
+script = ExtResource("4")
+
+[node name="RopeLine" type="Line2D" parent="GrappleHook"]
+width = 2.5
+default_color = Color(0.5, 0.9, 1.0, 1.0)
+
+[node name="HookSprite" type="Sprite2D" parent="GrappleHook"]
+visible = false
+
+[node name="HitParticles" type="GPUParticles2D" parent="GrappleHook"]
+emitting = false
+one_shot = true
+amount = 12
+lifetime = 0.3
+
+[node name="RayCast2D" type="RayCast2D" parent="GrappleHook"]
+enabled = false
+target_position = Vector2(8, 0)
+collision_mask = 1
+
+; ── Hurtbox ──────────────────────────────────────────────────────────────────
+[node name="Hurtbox" type="Area2D" parent="." groups=["hurtbox"]]
+collision_layer = 2
+collision_mask = 8
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape2D_hurtbox")
+position = Vector2(0, -28)
+
+; ── Phase 3: HealthSystem ─────────────────────────────────────────────────────
+[node name="HealthSystem" type="Node" parent="."]
+script = ExtResource("7")
+max_hp = 100.0
+respawn_time = 3.0
+
+; ── Phase 3: StatusEffectManager ─────────────────────────────────────────────
+[node name="StatusEffectManager" type="Node" parent="."]
+script = ExtResource("8")
+
+; ── Phase 3: WeaponSlot ───────────────────────────────────────────────────────
+[node name="WeaponSlot" type="Node" parent="."]
+script = ExtResource("9")

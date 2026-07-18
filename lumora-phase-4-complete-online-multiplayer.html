@@ -1,0 +1,251 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LUMORA — Phase 4 Complete</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system,"Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.6; color:#1f2328; background:#fff; padding:32px 16px 48px; }
+  .page { max-width:760px; margin:0 auto; }
+  .header { border-bottom:2px solid #e5e7eb; padding-bottom:20px; margin-bottom:28px; }
+  .game-title { font-size:28px; font-weight:700; letter-spacing:.08em; color:#3b82d4; }
+  .phase-badge { display:inline-block; background:#f7f8fa; border:1px solid #e5e7eb; border-radius:4px; padding:3px 10px; font-size:12px; font-weight:600; color:#57606a; margin-top:6px; }
+  .status-ok { display:inline-block; background:#d1fae5; color:#065f46; border-radius:4px; padding:3px 10px; font-size:12px; font-weight:600; margin-left:8px; }
+  .tagline { color:#57606a; margin-top:6px; font-style:italic; }
+  h2 { font-size:16px; font-weight:700; color:#1f2328; border-bottom:1px solid #e5e7eb; padding-bottom:6px; margin:28px 0 14px; }
+  h3 { font-size:14px; font-weight:600; color:#3b82d4; margin:18px 0 8px; }
+  table { width:100%; border-collapse:collapse; margin-bottom:16px; }
+  th { background:#f7f8fa; border:1px solid #e5e7eb; padding:7px 12px; text-align:left; font-size:12px; font-weight:700; color:#57606a; text-transform:uppercase; letter-spacing:.04em; }
+  td { border:1px solid #e5e7eb; padding:6px 12px; font-size:13px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f8fa; }
+  code { font-family:"Cascadia Code",Consolas,monospace; font-size:12px; color:#7c5cd8; background:#f3f0ff; padding:1px 5px; border-radius:3px; }
+  .arch-box { background:#1f2328; color:#c9d1d9; border-radius:6px; padding:14px 16px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; line-height:1.85; overflow-x:auto; white-space:pre; margin-bottom:16px; }
+  .arch-box .c { color:#7ee787; }
+  .arch-box .d { color:#79c0ff; }
+  .arch-box .e { color:#ffa657; }
+  .arch-box .s { color:#ff7b72; }
+  .callout { background:#eff6ff; border-left:3px solid #3b82d4; border-radius:4px; padding:12px 16px; font-size:13px; margin-bottom:14px; color:#1e3a5f; }
+  .callout.warn { background:#fff8ec; border-left-color:#d97706; color:#7c4a00; }
+  .pipeline { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .pipe-box { background:#f7f8fa; border:1px solid #e5e7eb; border-radius:4px; padding:5px 10px; font-size:12px; font-family:"Cascadia Code",Consolas,monospace; }
+  .pipe-arrow { color:#3b82d4; font-size:14px; font-weight:700; }
+  .roadmap { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .rm-item { border:1px solid #e5e7eb; border-radius:4px; padding:4px 10px; font-size:12px; color:#57606a; }
+  .rm-done { background:#d1fae5; border-color:#6ee7b7; color:#065f46; font-weight:600; }
+  .rm-next { background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:600; }
+  .transport-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .tc { border:1px solid #e5e7eb; border-radius:6px; overflow:hidden; }
+  .tc-head { padding:7px 12px; font-size:12px; font-weight:700; color:#fff; }
+  .tc-body { padding:8px 12px; font-size:12px; line-height:1.7; }
+  .bg-enet { background:#1d4ed8; }
+  .bg-ws   { background:#065f46; }
+  .bg-recon { background:#6b21a8; }
+  .bg-lag  { background:#7c2d12; }
+  .commit { background:#1f2328; color:#c9d1d9; border-radius:6px; padding:14px 16px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; line-height:1.9; overflow-x:auto; white-space:pre; }
+  .commit .ct { color:#79c0ff; }
+  .commit .cs { color:#ffa657; }
+  .commit .ci { color:#7ee787; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #e5e7eb; text-align:center; font-size:12px; color:#57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="game-title">LUMORA</div>
+    <div style="margin-top:8px">
+      <span class="phase-badge">Phase 4 — Online Multiplayer</span>
+      <span class="status-ok">✅ Complete</span>
+    </div>
+    <div class="tagline">"Create Your Legend. Battle Beyond the Sky." — Version 0.4.0</div>
+  </div>
+
+  <h2>Development Roadmap</h2>
+  <div class="roadmap">
+    <div class="rm-item rm-done">✓ Phase 1 — Setup</div>
+    <div class="rm-item rm-done">✓ Phase 2 — Movement</div>
+    <div class="rm-item rm-done">✓ Phase 3 — Weapons</div>
+    <div class="rm-item rm-done">✓ Phase 4 — Multiplayer</div>
+    <div class="rm-item rm-next">→ Phase 5 — Lobby System</div>
+    <div class="rm-item">Phase 6 — Avatar AI</div>
+    <div class="rm-item">Phase 7 — Customization</div>
+    <div class="rm-item">Phase 8 — Matchmaking</div>
+    <div class="rm-item">Phase 9 — Progression</div>
+    <div class="rm-item">Phase 10 — Deployment</div>
+  </div>
+
+  <h2>System Architecture</h2>
+  <div class="arch-box"><span class="d">CLIENT (Godot 4 ENet)</span>
+<span class="c">PlayerController</span> ──→ <span class="c">ClientPrediction</span> ──→ <span class="c">InputSerializer</span>
+      ↑                      │ 17-byte frames at 20 Hz
+      │              <span class="c">NetworkSyncManager</span>.send_input()
+      │                      │ ENet ch0 (unreliable_ordered)
+<span class="c">ServerReconciliation</span> ←── <span class="c">SnapshotBuffer</span> ←── <span class="e">WorldState bytes (60 Hz)</span>
+      │                                              ch2
+<span class="c">PlayerReplica</span>[N] ←── interpolate() ← push_snapshot()
+
+<span class="c">RoomManager</span> ←── WebSocket JSON ──→ <span class="c">NetworkClock</span> (60 Hz ticks)
+<span class="c">NetworkedSpawner</span> (spawn local player or remote replica)
+<span class="c">GameSession</span>      (runs only on ENet host — authoritative tick loop)
+
+<span class="d">SERVER (Node.js)</span>
+<span class="c">socketServer.js</span> ──→ <span class="c">gameSessionHandler.js</span> (/game namespace)
+<span class="e">lobbyService</span> ──→ match_starting ──→ activeSessions → game:session_info
+<span class="s">inputValidator.js</span>  (flags bad frames, sanitises before application)
+<span class="s">lagCompensator.js</span>  (64-tick AABB history, Liang-Barsky rewind check)</div>
+
+  <h2>Transport Channels</h2>
+  <div class="transport-grid">
+    <div class="tc">
+      <div class="tc-head bg-enet">ENet Channel 0 — Input</div>
+      <div class="tc-body">
+        Mode: <b>unreliable_ordered</b><br />
+        Rate: 20 Hz (Client → Server)<br />
+        Payload: 17-byte binary frame<br />
+        Redundancy: 3 frames per packet<br />
+        Tolerates: ~66% packet loss
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-head bg-enet">ENet Channel 1 — Events</div>
+      <div class="tc-body">
+        Mode: <b>reliable</b><br />
+        Rate: event-driven<br />
+        Events: weapon_fire, damage, death, spawn, match_start/end<br />
+        Guarantees: ordered + no loss
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-head bg-enet">ENet Channel 2 — World State</div>
+      <div class="tc-body">
+        Mode: <b>unreliable_ordered</b><br />
+        Rate: 60 Hz (Server → All)<br />
+        Payload: 26 bytes per player<br />
+        On loss: reconciliation self-heals
+      </div>
+    </div>
+    <div class="tc">
+      <div class="tc-head bg-ws">WebSocket (Socket.IO)</div>
+      <div class="tc-body">
+        Rate: event-driven<br />
+        Events: lobby CRUD, room codes, session info, in-game chat, kill feed<br />
+        Auth: JWT Bearer token
+      </div>
+    </div>
+  </div>
+
+  <h2>Client Prediction Pipeline</h2>
+  <div class="pipeline">
+    <div class="pipe-box">Sample Input</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">InputSerializer.encode()</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">Store in history ring</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">Simulate locally</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">Push to SnapshotBuffer</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">Send 3-frame batch to server</div>
+  </div>
+
+  <h2>Reconciliation Thresholds</h2>
+  <table>
+    <tr><th>Error (px)</th><th>Strategy</th><th>Player Experience</th></tr>
+    <tr><td>&lt; 3 px</td><td>Smooth blend via correction velocity</td><td>Invisible — no teleport</td></tr>
+    <tr><td>3–80 px</td><td>Blend + velocity correction (40% lerp)</td><td>Subtle drift correction</td></tr>
+    <tr><td>&gt; 80 px</td><td>Hard snap + full re-simulation from error tick</td><td>Tiny pop — rare, only on severe packet loss</td></tr>
+  </table>
+
+  <h2>Input Wire Format (17 bytes)</h2>
+  <div class="arch-box">Byte 0   flags u8   [L R Jump Dash Sprint FirePri FireSec FireUlt]
+Byte 1-2 analog_x s16  (-32768 .. 32767 → -1.0 .. 1.0)
+Byte 3-4 analog_y s16
+Byte 5-8 tick u32      (NetworkClock.tick at sample time)
+Byte 9-12  aim_x f32   (world-space mouse position)
+Byte 13-16 aim_y f32</div>
+
+  <h2>Room Code Flow</h2>
+  <div class="arch-box"><span class="d">Host</span>: create_room() ──WS──→ server lobby:create
+           ←── { code: "ABC123" }
+<span class="d">Guest</span>: join_room("ABC123") ──WS──→ server lobby:join
+           ←── lobby:state (all players)
+<span class="d">All ready</span>: lobby:ready ──→ lobbyService.match_starting
+           ──→ gameSessionHandler creates session
+           ──→ game:session_info { server_ip, port, is_host }
+<span class="d">ENet</span>: host calls host_game(port)
+       guests call join_game(ip, port)
+<span class="d">Prediction + reconciliation starts immediately</span></div>
+
+  <h2>Lag Compensation</h2>
+  <div class="callout">
+    <b>lagCompensator.js</b> stores a 64-tick (~1.07s at 60 Hz) circular AABB history per player.<br />
+    When a hitscan/melee hit arrives, the server rewinds the target's hitbox to the tick the client fired
+    and performs a <b>Liang-Barsky line-segment ↔ AABB</b> intersection test.<br />
+    Maximum rewind: <b>30 ticks (~500ms)</b> — generous enough for 250ms RTT, prevents exploitation.
+  </div>
+
+  <h2>New Files — Client (11 GDScript)</h2>
+  <table>
+    <tr><th>File</th><th>Class</th><th>Purpose</th></tr>
+    <tr><td><code>networking/NetworkClock.gd</code></td><td><code>NetworkClock</code></td><td>Autoload — 60 Hz server-synced tick, drift correction (±1 tick per frame, &gt;10 = hard sync)</td></tr>
+    <tr><td><code>networking/InputSerializer.gd</code></td><td><code>InputSerializer</code></td><td>17-byte binary encode/decode, encode_batch() / decode_batch()</td></tr>
+    <tr><td><code>networking/SnapshotBuffer.gd</code></td><td><code>SnapshotBuffer</code></td><td>64-slot ring buffer for server + prediction WorldSnapshots</td></tr>
+    <tr><td><code>networking/ClientPrediction.gd</code></td><td><code>ClientPrediction</code></td><td>Tick-driven prediction loop, stores input history, sends 3-frame batch</td></tr>
+    <tr><td><code>networking/ServerReconciliation.gd</code></td><td><code>ServerReconciliation</code></td><td>3-threshold diff strategy, re-simulation from stored input history</td></tr>
+    <tr><td><code>networking/PlayerReplica.gd</code></td><td><code>PlayerReplica</code></td><td>4-snapshot interpolation + 250ms extrapolation, health bar + status icons</td></tr>
+    <tr><td><code>networking/NetworkSyncManager.gd</code></td><td><code>NetworkSyncManager</code></td><td>Autoload — 3-channel ENet RPCs, 20 Hz send, world state routing</td></tr>
+    <tr><td><code>networking/RoomManager.gd</code></td><td><code>RoomManager</code></td><td>Autoload — WS room create/join/leave/ready, 6-char code handling</td></tr>
+    <tr><td><code>networking/NetworkedSpawner.gd</code></td><td><code>NetworkedSpawner</code></td><td>Autoload — spawn local PlayerController or remote PlayerReplica</td></tr>
+    <tr><td><code>networking/GameSession.gd</code></td><td><code>GameSession</code></td><td>Autoload — server-side physics, binary serialiser, respawn, match end</td></tr>
+    <tr><td><code>levels/MultiplayerTest.gd</code></td><td>—</td><td>Phase 4 test harness (H=host, J=join, R=ready, ESC=exit)</td></tr>
+  </table>
+
+  <h2>New Files — Server (4 JS)</h2>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>game/gameSessionHandler.js</code></td><td>/game Socket.IO namespace — session brokering, kill feed, reconnect, XP persist</td></tr>
+    <tr><td><code>game/lagCompensator.js</code></td><td>64-tick AABB position history, Liang-Barsky line test, 500ms rewind cap</td></tr>
+    <tr><td><code>game/inputValidator.js</code></td><td>Decode sanity check: tick age, analog range, contradictory input, OOB aim</td></tr>
+    <tr><td><code>utils/constants.js</code></td><td>Server-side constants mirroring LumoraConstants.gd (XP, coins, match params)</td></tr>
+  </table>
+
+  <h2>New Scenes (2)</h2>
+  <table>
+    <tr><th>Scene</th><th>Purpose</th></tr>
+    <tr><td><code>scenes/levels/MultiplayerTest.tscn</code></td><td>8-player arena — 8 spawn points, moving platforms, bounce pads, debug HUD overlay</td></tr>
+    <tr><td><code>scenes/networking/PlayerReplica.tscn</code></td><td>Remote player — sprite, AnimationPlayer, name label, health bar, status icons, hurtbox</td></tr>
+  </table>
+
+  <h2>Testing Quick-Start</h2>
+  <table>
+    <tr><th>Step</th><th>Command / Action</th></tr>
+    <tr><td>Start server</td><td><code>cd server &amp;&amp; npm run dev</code></td></tr>
+    <tr><td>Instance 1 (Host)</td><td>Run MultiplayerTest.tscn → Press <b>H</b> → copy room code from output</td></tr>
+    <tr><td>Instance 2 (Guest)</td><td><code>LUMORA_TEST_CODE=ABC123</code> env var → Press <b>J</b> → joins room</td></tr>
+    <tr><td>Ready up</td><td>Both press <b>R</b> → match starts → ENet connects</td></tr>
+    <tr><td>Disconnect test</td><td>Kill Instance 2 → Instance 1 replica disappears → restart + rejoin</td></tr>
+    <tr><td>Latency sim</td><td><code>tc qdisc add dev lo root netem delay 50ms 10ms</code> (Linux)</td></tr>
+  </table>
+
+  <h2>Git Commit</h2>
+  <div class="commit"><span class="ct">feat</span>(<span class="cs">phase4</span>): real-time online multiplayer
+
+<span class="ci">- NetworkClock: 60 Hz server-synced tick, ±1 drift correction, &gt;10 hard snap</span>
+<span class="ci">- InputSerializer: 17-byte binary frame (flags+analog+tick+aim), 3-frame batch</span>
+<span class="ci">- SnapshotBuffer: 64-slot ring buffer (WorldSnapshot + PlayerSnapshot inner classes)</span>
+<span class="ci">- ClientPrediction: tick-driven, stores input history, 3-frame redundant batch</span>
+<span class="ci">- ServerReconciliation: blend / rewind+re-sim thresholds (3px / 80px)</span>
+<span class="ci">- PlayerReplica: 4-snap interp buffer, extrapolation cap 250ms, health bar</span>
+<span class="ci">- NetworkSyncManager: autoload, 3 ENet channels, 20Hz send, world state routing</span>
+<span class="ci">- RoomManager: WS create/join/leave/ready, 6-char codes, reconnect flow</span>
+<span class="ci">- NetworkedSpawner: local player + remote replica spawn/despawn</span>
+<span class="ci">- GameSession: binary world-state (26 bytes/player), auth tick loop, respawn</span>
+<span class="ci">- PlayerController: simulate_tick() + get_current_input() for reconciliation</span>
+<span class="ci">- gameSessionHandler.js: /game namespace, session brokering, kill feed, XP persist</span>
+<span class="ci">- lagCompensator.js: 64-tick AABB history, Liang-Barsky hit, 30-tick rewind cap</span>
+<span class="ci">- inputValidator.js: sanity check + batch validation, stale/OOB/contradiction detect</span>
+<span class="ci">- MultiplayerTest.tscn: 8 spawn points, moving platforms, debug HUD</span>
+<span class="ci">- PlayerReplica.tscn: name label, health bar, status icons, hurtbox</span>
+<span class="ci">- project.godot: v0.4.0, 5 new networking autoloads</span>
+<span class="ci">- socketServer.js: registerGameHandlers Phase 4 /game namespace wired</span></div>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

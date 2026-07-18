@@ -1,0 +1,128 @@
+[gd_scene load_steps=2 format=3 uid="uid://profile_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/ProfileScreen.gd" id="1"]
+
+[node name="ProfileScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.1
+anchor_top = 0.05
+anchor_right = 0.9
+anchor_bottom = 0.95
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="AvatarPanel" type="VBoxContainer" parent="Panel"]
+offset_left = 20.0
+offset_top = 50.0
+offset_right = 240.0
+offset_bottom = 580.0
+
+[node name="AvatarTexture" type="TextureRect" parent="Panel/AvatarPanel"]
+custom_minimum_size = Vector2(200, 300)
+expand_mode = 1
+
+[node name="EditAvatarBtn" type="Button" parent="Panel/AvatarPanel"]
+text = "Edit Avatar"
+
+[node name="InfoCol" type="VBoxContainer" parent="Panel"]
+offset_left = 260.0
+offset_top = 50.0
+offset_right = 740.0
+offset_bottom = 350.0
+
+[node name="NameRow" type="HBoxContainer" parent="Panel/InfoCol"]
+
+[node name="NameLabel" type="Label" parent="Panel/InfoCol/NameRow"]
+text = "Guardian"
+theme_override_font_sizes/font_size = 22
+add_theme_color_override("font_color", Color(0.9, 0.95, 1.0))
+
+[node name="EditBtn" type="Button" parent="Panel/InfoCol/NameRow"]
+text = "✏"
+
+[node name="NameEditRow" type="HBoxContainer" parent="Panel/InfoCol"]
+visible = false
+
+[node name="NameField" type="LineEdit" parent="Panel/InfoCol/NameEditRow"]
+size_flags_horizontal = 3
+placeholder_text = "Enter new name…"
+
+[node name="ConfirmBtn" type="Button" parent="Panel/InfoCol/NameEditRow"]
+text = "✓"
+
+[node name="CancelBtn" type="Button" parent="Panel/InfoCol/NameEditRow"]
+text = "✗"
+
+[node name="TitleLabel" type="Label" parent="Panel/InfoCol"]
+text = "Guardian"
+add_theme_color_override("font_color", Color(0.7, 0.8, 1.0))
+
+[node name="LevelLabel" type="Label" parent="Panel/InfoCol"]
+text = "Level 1"
+theme_override_font_sizes/font_size = 16
+
+[node name="RankLabel" type="Label" parent="Panel/InfoCol"]
+text = "Rank: Bronze"
+add_theme_color_override("font_color", Color(0.8, 0.6, 0.3))
+
+[node name="XPBar" type="ProgressBar" parent="Panel/InfoCol"]
+custom_minimum_size = Vector2(0, 20)
+max_value = 500.0
+value = 0.0
+
+[node name="StatsGrid" type="GridContainer" parent="Panel"]
+offset_left = 260.0
+offset_top = 370.0
+offset_right = 740.0
+offset_bottom = 580.0
+columns = 3
+
+[node name="StatKills" type="VBoxContainer" parent="Panel/StatsGrid"]
+[node name="Label" type="Label" parent="Panel/StatsGrid/StatKills"]
+text = "Kills"
+[node name="Value" type="Label" parent="Panel/StatsGrid/StatKills"]
+text = "0"
+theme_override_font_sizes/font_size = 20
+
+[node name="StatDeaths" type="VBoxContainer" parent="Panel/StatsGrid"]
+[node name="Label" type="Label" parent="Panel/StatsGrid/StatDeaths"]
+text = "Deaths"
+[node name="Value" type="Label" parent="Panel/StatsGrid/StatDeaths"]
+text = "0"
+theme_override_font_sizes/font_size = 20
+
+[node name="StatWins" type="VBoxContainer" parent="Panel/StatsGrid"]
+[node name="Label" type="Label" parent="Panel/StatsGrid/StatWins"]
+text = "Wins"
+[node name="Value" type="Label" parent="Panel/StatsGrid/StatWins"]
+text = "0"
+theme_override_font_sizes/font_size = 20
+
+[node name="StatMatches" type="VBoxContainer" parent="Panel/StatsGrid"]
+[node name="Label" type="Label" parent="Panel/StatsGrid/StatMatches"]
+text = "Matches"
+[node name="Value" type="Label" parent="Panel/StatsGrid/StatMatches"]
+text = "0"
+theme_override_font_sizes/font_size = 20
+
+[node name="StatPlaytime" type="VBoxContainer" parent="Panel/StatsGrid"]
+[node name="Label" type="Label" parent="Panel/StatsGrid/StatPlaytime"]
+text = "Playtime"
+[node name="Value" type="Label" parent="Panel/StatsGrid/StatPlaytime"]
+text = "0h 0m"
+theme_override_font_sizes/font_size = 20
+
+[node name="StatFavWeapon" type="VBoxContainer" parent="Panel/StatsGrid"]
+[node name="Label" type="Label" parent="Panel/StatsGrid/StatFavWeapon"]
+text = "Fav. Weapon"
+[node name="Value" type="Label" parent="Panel/StatsGrid/StatFavWeapon"]
+text = "—"
+theme_override_font_sizes/font_size = 20

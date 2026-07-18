@@ -1,0 +1,136 @@
+[gd_scene load_steps=10 format=3 uid="uid://lobby_world"]
+
+[ext_resource type="Script" path="res://scripts/lobby/LobbyWorld.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/lobby/DayNightCycle.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/lobby/CloudSystem.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/camera/LumoraCamera.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/ui/LobbyHUD.gd" id="5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(2400, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_left"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_right"]
+size = Vector2(40, 600)
+
+[node name="LobbyWorld" type="Node2D"]
+script = ExtResource("1")
+
+[node name="DayNightCycle" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="CloudSystem" type="Node2D" parent="."]
+script = ExtResource("3")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="Layer1" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.1, 0.05)
+
+[node name="SkyRect" type="ColorRect" parent="ParallaxBackground/Layer1"]
+offset_left = -1920.0
+offset_top = -1080.0
+offset_right = 3840.0
+offset_bottom = 1080.0
+color = Color(0.08, 0.12, 0.28, 1)
+
+[node name="Layer2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.3, 0.1)
+
+[node name="MountainPolygon" type="Polygon2D" parent="ParallaxBackground/Layer2"]
+color = Color(0.1, 0.14, 0.32, 1)
+polygon = PackedVector2Array(
+	-960, 200, -700, -80, -500, 60, -300, -140, -100, 20,
+	100, -100, 300, -60, 500, -180, 700, -30, 960, 200
+)
+
+[node name="IslandGround" type="StaticBody2D" parent="."]
+
+[node name="GroundShape" type="CollisionShape2D" parent="IslandGround"]
+position = Vector2(0, 295)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="GroundMesh" type="Polygon2D" parent="IslandGround"]
+color = Color(0.18, 0.28, 0.42, 1)
+polygon = PackedVector2Array(
+	-1200, 275, 1200, 275, 1200, 400,
+	900, 440, 600, 460, 0, 480,
+	-600, 460, -900, 440, -1200, 400
+)
+
+[node name="IslandBottom" type="Polygon2D" parent="IslandGround"]
+color = Color(0.12, 0.18, 0.32, 1)
+polygon = PackedVector2Array(
+	-1200, 400, 1200, 400,
+	900, 600, 500, 680, 0, 720,
+	-500, 680, -900, 600
+)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+
+[node name="LeftWallShape" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(-1220, 0)
+shape = SubResource("RectangleShape2D_left")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+
+[node name="RightWallShape" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(1220, 0)
+shape = SubResource("RectangleShape2D_right")
+
+[node name="PlatformA" type="StaticBody2D" parent="."]
+
+[node name="PlatA_Shape" type="CollisionShape2D" parent="PlatformA"]
+position = Vector2(-560, 220)
+shape = SubResource("RectangleShape2D_ground")]
+
+[node name="PlatA_Mesh" type="Polygon2D" parent="PlatformA"]
+color = Color(0.22, 0.34, 0.52, 1)
+polygon = PackedVector2Array(-140, -8, 140, -8, 140, 8, -140, 8)
+position = Vector2(-560, 220)
+
+[node name="PlatformB" type="StaticBody2D" parent="."]
+
+[node name="PlatB_Shape" type="CollisionShape2D" parent="PlatformB"]
+position = Vector2(560, 220)
+shape = SubResource("RectangleShape2D_ground")]
+
+[node name="PlatB_Mesh" type="Polygon2D" parent="PlatformB"]
+color = Color(0.22, 0.34, 0.52, 1)
+polygon = PackedVector2Array(-140, -8, 140, -8, 140, 8, -140, 8)
+position = Vector2(560, 220)
+
+[node name="Replicas" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Portals" type="Node2D" parent="."]
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="LanternA" type="Polygon2D" parent="Decorations"]
+color = Color(1.0, 0.85, 0.3, 0.6)
+polygon = PackedVector2Array(-6, -16, 6, -16, 8, 0, -8, 0)
+position = Vector2(-720, 230)
+
+[node name="LanternB" type="Polygon2D" parent="Decorations"]
+color = Color(0.5, 0.8, 1.0, 0.6)
+polygon = PackedVector2Array(-6, -16, 6, -16, 8, 0, -8, 0)
+position = Vector2(720, 230)
+
+[node name="PlayerSpawn" type="Marker2D" parent="."]
+position = Vector2(0, 240)
+
+[node name="LumoraCamera" type="Camera2D" parent="."]
+script = ExtResource("4")
+zoom = Vector2(1.2, 1.2)
+limit_left = -1200
+limit_right = 1200
+limit_top = -500
+limit_bottom = 400
+
+[node name="LobbyHUD" type="CanvasLayer" parent="."]
+script = ExtResource("5")
+layer = 5

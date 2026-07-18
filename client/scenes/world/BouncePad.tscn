@@ -1,0 +1,48 @@
+[gd_scene load_steps=9 format=3 uid="uid://bounce_pad"]
+
+[ext_resource type="Script" path="res://scripts/world/BouncePad.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
+size = Vector2(80, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_visual"]
+size = Vector2(80, 12)
+
+; Spring coil base color
+[sub_resource type="StandardMaterial3D" id="mat_spring"]
+
+; ── Root: Area2D ──────────────────────────────────────────────────────────────
+[node name="BouncePad" type="Area2D" groups=["bounce_pad"]]
+script = ExtResource("1")
+bounce_direction = Vector2(0, -1)
+impulse_strength = 1100.0
+cooldown = 0.4
+collision_layer = 6
+collision_mask = 2
+
+; ── Trigger zone ──────────────────────────────────────────────────────────────
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_trigger")
+position = Vector2(0, -4)
+
+; ── Visual platform ──────────────────────────────────────────────────────────
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.4, 1.0, 0.6, 1.0)
+position = Vector2(0, 4)
+
+; ── Bounce indicator arrow ────────────────────────────────────────────────────
+[node name="ArrowSprite" type="Sprite2D" parent="."]
+modulate = Color(0.6, 1.0, 0.3, 0.8)
+position = Vector2(0, -18)
+
+; ── Hit particles ──────────────────────────────────────────────────────────────
+[node name="BounceParticles" type="GPUParticles2D" parent="."]
+emitting = false
+one_shot = true
+amount = 20
+lifetime = 0.5
+explosiveness = 0.8
+randomness = 0.6
+
+; ── Animation player (bounce squash) ─────────────────────────────────────────
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]

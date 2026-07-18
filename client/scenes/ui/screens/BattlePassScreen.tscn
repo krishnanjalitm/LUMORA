@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3 uid="uid://battle_pass_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/BattlePassScreen.gd" id="1"]
+
+[node name="BattlePassScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.04
+anchor_top = 0.04
+anchor_right = 0.96
+anchor_bottom = 0.96
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="PremiumBtn" type="Button" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -180.0
+offset_right = -8.0
+offset_bottom = 36.0
+text = "💎 Get Premium"
+add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+
+[node name="Header" type="VBoxContainer" parent="Panel"]
+offset_left = 0.0
+offset_top = 44.0
+anchor_right = 1.0
+offset_bottom = 160.0
+
+[node name="SeasonLabel" type="Label" parent="Panel/Header"]
+text = "Season 1: The Great Fracture"
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+add_theme_color_override("font_color", Color(1.0, 0.9, 0.5))
+
+[node name="PremiumBadge" type="Label" parent="Panel/Header"]
+text = "✦ PREMIUM ACTIVE"
+horizontal_alignment = 1
+add_theme_color_override("font_color", Color(1.0, 0.75, 0.2))
+visible = false
+
+[node name="TimerLabel" type="Label" parent="Panel/Header"]
+text = "42 days remaining"
+horizontal_alignment = 1
+add_theme_color_override("font_color", Color(0.6, 0.75, 0.9))
+
+[node name="ProgressBar" type="VBoxContainer" parent="Panel"]
+offset_left = 16.0
+offset_top = 166.0
+anchor_right = 1.0
+offset_right = -16.0
+offset_bottom = 220.0
+
+[node name="TierLabel" type="Label" parent="Panel/ProgressBar"]
+text = "Tier 0 / 50"
+theme_override_font_sizes/font_size = 16
+
+[node name="XPBar" type="ProgressBar" parent="Panel/ProgressBar"]
+custom_minimum_size = Vector2(0, 22)
+
+[node name="XPLabel" type="Label" parent="Panel/ProgressBar"]
+text = "0 / 1000 XP to next tier"
+add_theme_color_override("font_color", Color(0.65, 0.75, 0.9))
+
+[node name="TrackScroll" type="ScrollContainer" parent="Panel"]
+offset_left = 8.0
+offset_top = 226.0
+anchor_right = 1.0
+offset_right = -8.0
+anchor_bottom = 1.0
+offset_bottom = -8.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/TrackScroll"]
+size_flags_vertical = 3

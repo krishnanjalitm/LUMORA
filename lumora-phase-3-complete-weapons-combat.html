@@ -1,0 +1,298 @@
+
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>LUMORA — Phase 3 Complete</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system,"Segoe UI",system-ui,sans-serif; font-size:14px; line-height:1.6; color:#1f2328; background:#fff; padding:32px 16px 48px; }
+  .page { max-width:760px; margin:0 auto; }
+  .header { border-bottom:2px solid #e5e7eb; padding-bottom:20px; margin-bottom:28px; }
+  .game-title { font-size:28px; font-weight:700; letter-spacing:.08em; color:#3b82d4; }
+  .phase-badge { display:inline-block; background:#f7f8fa; border:1px solid #e5e7eb; border-radius:4px; padding:3px 10px; font-size:12px; font-weight:600; color:#57606a; margin-top:6px; }
+  .status-ok { display:inline-block; background:#d1fae5; color:#065f46; border-radius:4px; padding:3px 10px; font-size:12px; font-weight:600; margin-left:8px; }
+  .tagline { color:#57606a; margin-top:6px; font-style:italic; }
+  h2 { font-size:16px; font-weight:700; color:#1f2328; border-bottom:1px solid #e5e7eb; padding-bottom:6px; margin:28px 0 14px; }
+  h3 { font-size:14px; font-weight:600; color:#3b82d4; margin:18px 0 8px; }
+  table { width:100%; border-collapse:collapse; margin-bottom:16px; }
+  th { background:#f7f8fa; border:1px solid #e5e7eb; padding:7px 12px; text-align:left; font-size:12px; font-weight:700; color:#57606a; text-transform:uppercase; letter-spacing:.04em; }
+  td { border:1px solid #e5e7eb; padding:6px 12px; font-size:13px; vertical-align:top; }
+  tr:nth-child(even) td { background:#f7f8fa; }
+  code { font-family:"Cascadia Code",Consolas,monospace; font-size:12px; color:#7c5cd8; background:#f3f0ff; padding:1px 5px; border-radius:3px; }
+  .arch-box { background:#1f2328; color:#c9d1d9; border-radius:6px; padding:14px 16px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; line-height:1.85; overflow-x:auto; white-space:pre; margin-bottom:16px; }
+  .arch-box .c { color:#7ee787; }
+  .arch-box .d { color:#79c0ff; }
+  .arch-box .e { color:#ffa657; }
+  .callout { background:#eff6ff; border-left:3px solid #3b82d4; border-radius:4px; padding:12px 16px; font-size:13px; margin-bottom:14px; color:#1e3a5f; }
+  .weapon-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:20px; }
+  .weapon-card { border:1px solid #e5e7eb; border-radius:6px; overflow:hidden; }
+  .weapon-header { padding:8px 12px; font-size:13px; font-weight:700; color:#fff; }
+  .weapon-body { padding:0; }
+  .weapon-body table { margin:0; }
+  .weapon-body td { font-size:12px; padding:5px 10px; }
+  .weapon-body td:first-child { font-weight:600; width:28%; color:#57606a; }
+  .el-lightning { background:#4b5e00; }
+  .el-wind { background:#1e5c26; }
+  .el-light { background:#7c6b00; }
+  .el-shadow { background:#3d1a5e; }
+  .el-fire { background:#7c2200; }
+  .el-ice { background:#00466e; }
+  .status-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-bottom:16px; }
+  .status-pill { border-radius:4px; padding:6px 8px; font-size:12px; font-weight:600; text-align:center; color:#fff; }
+  .roadmap { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px; }
+  .rm-item { border:1px solid #e5e7eb; border-radius:4px; padding:4px 10px; font-size:12px; color:#57606a; }
+  .rm-done { background:#d1fae5; border-color:#6ee7b7; color:#065f46; font-weight:600; }
+  .rm-next { background:#eff6ff; border-color:#93c5fd; color:#1d4ed8; font-weight:600; }
+  .commit { background:#1f2328; color:#c9d1d9; border-radius:6px; padding:14px 16px; font-family:"Cascadia Code",Consolas,monospace; font-size:12px; line-height:1.9; overflow-x:auto; white-space:pre; }
+  .commit .ct { color:#79c0ff; }
+  .commit .cs { color:#ffa657; }
+  .commit .ci { color:#7ee787; }
+  .pipeline { display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .pipe-box { background:#f7f8fa; border:1px solid #e5e7eb; border-radius:4px; padding:5px 10px; font-size:12px; font-family:"Cascadia Code",Consolas,monospace; }
+  .pipe-arrow { color:#3b82d4; font-size:14px; font-weight:700; }
+  footer { margin-top:40px; padding-top:16px; border-top:1px solid #e5e7eb; text-align:center; font-size:12px; color:#57606a; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div class="game-title">LUMORA</div>
+    <div style="margin-top:8px">
+      <span class="phase-badge">Phase 3 — Weapons &amp; Combat</span>
+      <span class="status-ok">✅ Complete</span>
+    </div>
+    <div class="tagline">"Create Your Legend. Battle Beyond the Sky." — Version 0.3.0</div>
+  </div>
+
+  <h2>Development Roadmap</h2>
+  <div class="roadmap">
+    <div class="rm-item rm-done">✓ Phase 1 — Setup</div>
+    <div class="rm-item rm-done">✓ Phase 2 — Movement</div>
+    <div class="rm-item rm-done">✓ Phase 3 — Weapons</div>
+    <div class="rm-item rm-next">→ Phase 4 — Multiplayer</div>
+    <div class="rm-item">Phase 5 — Lobby</div>
+    <div class="rm-item">Phase 6 — Avatar AI</div>
+    <div class="rm-item">Phase 7 — Customization</div>
+    <div class="rm-item">Phase 8 — Matchmaking</div>
+    <div class="rm-item">Phase 9 — Progression</div>
+    <div class="rm-item">Phase 10 — Deployment</div>
+  </div>
+
+  <h2>Combat Pipeline</h2>
+  <div class="pipeline">
+    <div class="pipe-box">Input</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">PlayerController</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">WeaponSlot</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">WeaponBase</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">ProjectilePool</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">Projectile (Area2D)</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">HealthSystem</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">EventBus</div><span class="pipe-arrow">→</span>
+    <div class="pipe-box">DamageNumber + HitEffect</div>
+  </div>
+
+  <h2>System Architecture</h2>
+  <div class="arch-box"><span class="d">PlayerController</span>
+├── <span class="c">HealthSystem</span>        HP · crit · invincibility · death · respawn
+├── <span class="c">StatusEffectManager</span> Tick DoT · speed_multiplier · is_immobilized
+└── <span class="c">WeaponSlot</span>          Equip · switch · process_weapons → try_*()
+    └── <span class="c">WeaponBase</span>       Cooldowns · ammo · reload · ultimate energy
+        ├── <span class="e">EnergyRifle</span>   primary / secondary / ultimate (override)
+        ├── <span class="e">ArcBow</span>        ...
+        └── <span class="e">VoidSpear</span>     ...
+
+<span class="d">Autoloads</span>
+  <span class="c">ProjectilePool</span>      128 Projectile nodes pre-warmed at boot
+  <span class="c">DamageNumberPool</span>    40 floating text nodes
+  <span class="c">HitEffectPool</span>       32 element-colored burst effects</div>
+
+  <h2>All 8 Weapons</h2>
+  <div class="weapon-grid">
+
+    <div class="weapon-card">
+      <div class="weapon-header el-lightning">⚡ Energy Rifle — Lightning</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>Rapid single shot · 14 dmg · 0.14s CD</td></tr>
+          <tr><td>Secondary</td><td>3-round burst · 28 dmg × 3 · slight spread</td></tr>
+          <tr><td>Ultimate</td><td>Overcharge beam · 70 dmg · pierce 8 · Shock 1.5s</td></tr>
+          <tr><td>VFX Color</td><td>Cyan / blue-white / gold</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-wind">🏹 Arc Bow — Wind</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>Arc arrow · 22 dmg · gravity drop</td></tr>
+          <tr><td>Secondary</td><td>Homing charged arrow · 48 dmg · 0.6s track</td></tr>
+          <tr><td>Ultimate</td><td>Storm Volley · 18 dmg × 8 fan · Slow 2.5s</td></tr>
+          <tr><td>VFX Color</td><td>Green-white trail</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-light">✦ Photon Blade — Light (Melee)</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>3-hit combo 20/20/30 + knockback on hit 3</td></tr>
+          <tr><td>Secondary</td><td>Blink Strike · 45 dmg · teleport + Blind 0.8s</td></tr>
+          <tr><td>Ultimate</td><td>Radiant Judgment · 360° · 55 dmg · Blind 1.5s</td></tr>
+          <tr><td>VFX Color</td><td>Gold / white flash</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-shadow">🌀 Gravity Cannon — Shadow</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>Slow orb · 35 dmg · 100px explosion</td></tr>
+          <tr><td>Secondary</td><td>Gravity Well · 2.5s pull + 30 collapse dmg</td></tr>
+          <tr><td>Ultimate</td><td>Singularity · 1.2s pull + 80 detonation + Void Mark</td></tr>
+          <tr><td>VFX Color</td><td>Deep purple</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-wind">💨 Wind Launcher — Wind</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>Bouncy orb · 28 dmg · knockback</td></tr>
+          <tr><td>Secondary</td><td>Gale Push · 0 dmg · 700px/s cone blast</td></tr>
+          <tr><td>Ultimate</td><td>Hurricane · 16 dmg × 12 orbs · 3s free-flight</td></tr>
+          <tr><td>VFX Color</td><td>Green / lime</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-ice">❄️ Ice Blaster — Ice</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>Shard · 12 dmg · Slow 50% for 1.8s</td></tr>
+          <tr><td>Secondary</td><td>Ice Wall · static block · 3s duration</td></tr>
+          <tr><td>Ultimate</td><td>Blizzard · 5s storm · 360° shards · Freeze at 1.5s</td></tr>
+          <tr><td>VFX Color</td><td>Cyan-white crystal</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-fire">🔥 Flame Cannon — Fire</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>90px arc hitscan · 18 dmg · Burn 8 dps / 2.5s</td></tr>
+          <tr><td>Secondary</td><td>Charged molten shot · 30–65 dmg · 60–130px explosion</td></tr>
+          <tr><td>Ultimate</td><td>Inferno Wall · 3s · 18 dps inside · 2× burn DoT</td></tr>
+          <tr><td>VFX Color</td><td>Orange-red</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="weapon-card">
+      <div class="weapon-header el-shadow">🌑 Void Spear — Shadow</div>
+      <div class="weapon-body">
+        <table>
+          <tr><td>Primary</td><td>Pierce lance · 40 dmg · Void Mark ×1.4 amp</td></tr>
+          <tr><td>Secondary</td><td>Bouncing throw · 25 dmg/hit · 3 wall ricochets</td></tr>
+          <tr><td>Ultimate</td><td>Eclipse · 2.5s shadow form · 40×2 rapid void shots</td></tr>
+          <tr><td>VFX Color</td><td>Dark violet</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>Status Effects</h2>
+  <div class="status-grid">
+    <div class="status-pill" style="background:#b83300">🔥 BURN<br /><small>DoT 8–18 dps</small></div>
+    <div class="status-pill" style="background:#0066aa">❄ FREEZE<br /><small>Immobilize 1.5s</small></div>
+    <div class="status-pill" style="background:#005599">◈ SLOW<br /><small>Speed ×0.45–0.5</small></div>
+    <div class="status-pill" style="background:#806600">⚡ SHOCK<br /><small>Interrupt + stun</small></div>
+    <div class="status-pill" style="background:#2e6600">💨 KNOCKBACK<br /><small>One-shot impulse</small></div>
+    <div class="status-pill" style="background:#5a0099">◉ VOID MARK<br /><small>Next hit ×1.4</small></div>
+    <div class="status-pill" style="background:#7a6600">☀ BLINDED<br /><small>Flash 0.8–1.5s</small></div>
+    <div class="status-pill" style="background:#444">+ future<br /><small>Phase 7+</small></div>
+  </div>
+
+  <h2>New Files</h2>
+  <h3>Combat Core (6 scripts)</h3>
+  <table>
+    <tr><th>File</th><th>Class</th><th>Purpose</th></tr>
+    <tr><td><code>scripts/combat/HealthSystem.gd</code></td><td><code>HealthSystem</code></td><td>HP, crit, invincibility frames, death, auto-respawn</td></tr>
+    <tr><td><code>scripts/combat/StatusEffect.gd</code></td><td><code>StatusEffect</code></td><td>Data container — 7 effect types with color + SFX maps</td></tr>
+    <tr><td><code>scripts/combat/StatusEffectManager.gd</code></td><td><code>StatusEffectManager</code></td><td>Ticks DoT, exposes speed_multiplier, is_immobilized</td></tr>
+    <tr><td><code>scripts/combat/Projectile.gd</code></td><td><code>Projectile</code></td><td>Pooled Area2D — gravity, pierce, explosion, status on hit</td></tr>
+    <tr><td><code>scripts/combat/ProjectilePool.gd</code></td><td><code>ProjectilePool</code></td><td>Autoload — 128 pre-warmed instances, fire() helper</td></tr>
+    <tr><td><code>scripts/combat/HitEffectPool.gd</code></td><td><code>HitEffectPool</code></td><td>Autoload — 32 element-colored burst particle effects</td></tr>
+  </table>
+
+  <h3>Weapons (10 scripts)</h3>
+  <table>
+    <tr><th>File</th><th>Class</th><th>Element</th></tr>
+    <tr><td><code>scripts/weapons/WeaponBase.gd</code></td><td><code>WeaponBase</code></td><td>Abstract — cooldowns, ammo, reload, ultimate energy</td></tr>
+    <tr><td><code>scripts/weapons/WeaponSlot.gd</code></td><td><code>WeaponSlot</code></td><td>Equip/switch, process_weapons, kill energy propagation</td></tr>
+    <tr><td><code>scripts/weapons/EnergyRifle.gd</code></td><td><code>EnergyRifle</code></td><td>Lightning</td></tr>
+    <tr><td><code>scripts/weapons/ArcBow.gd</code></td><td><code>ArcBow</code></td><td>Wind</td></tr>
+    <tr><td><code>scripts/weapons/PhotonBlade.gd</code></td><td><code>PhotonBlade</code></td><td>Light</td></tr>
+    <tr><td><code>scripts/weapons/GravityCannon.gd</code></td><td><code>GravityCannon</code></td><td>Shadow</td></tr>
+    <tr><td><code>scripts/weapons/WindLauncher.gd</code></td><td><code>WindLauncher</code></td><td>Wind</td></tr>
+    <tr><td><code>scripts/weapons/IceBlaster.gd</code></td><td><code>IceBlaster</code></td><td>Ice</td></tr>
+    <tr><td><code>scripts/weapons/FlameCannon.gd</code></td><td><code>FlameCannon</code></td><td>Fire</td></tr>
+    <tr><td><code>scripts/weapons/VoidSpear.gd</code></td><td><code>VoidSpear</code></td><td>Shadow</td></tr>
+  </table>
+
+  <h3>UI (3 scripts + 1 scene)</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>scripts/ui/WeaponHUD.gd</code></td><td>Weapon name, element badge, ammo, cooldowns, ultimate bar, status icons</td></tr>
+    <tr><td><code>scripts/ui/DamageNumber.gd</code></td><td>Pooled floating text — white / yellow crit / red heavy</td></tr>
+    <tr><td><code>scripts/ui/DamageNumberPool.gd</code></td><td>Autoload — 40 pre-warmed DamageNumber nodes</td></tr>
+    <tr><td><code>scenes/ui/DamageNumber.tscn</code></td><td>Scene template for floating damage labels</td></tr>
+  </table>
+
+  <h3>Scenes</h3>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>scenes/combat/Projectile.tscn</code></td><td>Pooled projectile — trail GPUParticles, hit burst, PointLight2D</td></tr>
+    <tr><td><code>scenes/combat/HitEffect.tscn</code></td><td>Impact spark burst + glow ring + flash light</td></tr>
+  </table>
+
+  <h2>Modified (Phase 1–2 Files)</h2>
+  <table>
+    <tr><th>File</th><th>Change</th></tr>
+    <tr><td><code>scripts/characters/PlayerController.gd</code></td><td>Added HealthSystem / StatusEffectManager / WeaponSlot @onready; combat input; speed modifier integration; death/respawn callbacks</td></tr>
+    <tr><td><code>scripts/autoloads/EventBus.gd</code></td><td>11 new Phase 3 signals: weapon_fired, weapon_hit, damage_dealt, health_changed, player_killed, status_effect_applied/removed, etc.</td></tr>
+    <tr><td><code>scenes/characters/Player.tscn</code></td><td>Added HealthSystem, StatusEffectManager, WeaponSlot nodes; Hurtbox group="hurtbox" tag</td></tr>
+    <tr><td><code>project.godot</code></td><td>v0.3.0; added ProjectilePool, DamageNumberPool, HitEffectPool to [autoload]</td></tr>
+  </table>
+
+  <h2>Balance Design Notes</h2>
+  <table>
+    <tr><th>Principle</th><th>Implementation</th></tr>
+    <tr><td>Never pay-to-win</td><td>All weapons are cosmetically switchable; zero gameplay unlock gates</td></tr>
+    <tr><td>Melee vs Ranged parity</td><td>PhotonBlade highest single hit but shortest range; rifles have range with lower burst</td></tr>
+    <tr><td>Effects never hard-counter</td><td>Freeze max 1.5s, Slow keeps player at 45% (still mobile), Shock is interrupt not death</td></tr>
+    <tr><td>Ultimate cadence</td><td>Full bar ≈ 30–60s active play; rewards aggression without gatekeeping</td></tr>
+    <tr><td>Crit system</td><td>8% base rate, ×1.75 multiplier — adds excitement without making crits game-deciding</td></tr>
+  </table>
+
+  <h2>Phase 4 Preview — Online Multiplayer</h2>
+  <table>
+    <tr><th>File</th><th>Purpose</th></tr>
+    <tr><td><code>scripts/networking/NetworkSyncManager.gd</code></td><td>Client-side prediction + server reconciliation (60Hz authoritative)</td></tr>
+    <tr><td><code>scripts/networking/PlayerReplica.gd</code></td><td>Remote player snapshot interpolation (snapshot buffer)</td></tr>
+    <tr><td><code>scripts/networking/InputSerializer.gd</code></td><td>Binary input packet — 20Hz broadcast to server</td></tr>
+    <tr><td><code>scripts/networking/GameSession.gd</code></td><td>Authoritative match state — spawn, kill, score, tick</td></tr>
+    <tr><td><code>server/src/game/GameServer.js</code></td><td>Node.js ENet authority — input validation, lag comp, state broadcast</td></tr>
+  </table>
+
+  <footer>Made with IBM Bob</footer>
+</div>
+</body>
+</html>

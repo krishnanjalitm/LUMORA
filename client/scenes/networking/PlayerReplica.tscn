@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://player_replica"]
+
+[ext_resource type="Script" path="res://scripts/networking/PlayerReplica.gd" id="1"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hurtbox"]
+radius = 14.0
+height = 52.0
+
+; ── Root: Node2D ──────────────────────────────────────────────────────────────
+[node name="PlayerReplica" type="Node2D"]
+script = ExtResource("1")
+
+; ── Visuals (flipped with sprite.scale.x) ────────────────────────────────────
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="BodySprite" type="Sprite2D" parent="Visuals"]
+modulate = Color(0.8, 0.85, 1.0, 0.92)
+texture_filter = 1
+
+; ── Animation ────────────────────────────────────────────────────────────────
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+; ── Name label ───────────────────────────────────────────────────────────────
+[node name="NameLabel" type="Label" parent="."]
+position = Vector2(-30, -72)
+size = Vector2(60, 16)
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Player"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.9, 0.9, 1.0, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+
+; ── Health bar ────────────────────────────────────────────────────────────────
+[node name="HealthBar" type="ProgressBar" parent="."]
+position = Vector2(-24, -60)
+size = Vector2(48, 5)
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+; ── Status icons ──────────────────────────────────────────────────────────────
+[node name="StatusIcons" type="HBoxContainer" parent="."]
+position = Vector2(-20, -78)
+size = Vector2(40, 14)
+
+; ── Hurtbox ──────────────────────────────────────────────────────────────────
+[node name="Hurtbox" type="Area2D" parent="." groups=["hurtbox"]]
+collision_layer = 2
+collision_mask = 8
+
+[node name="HurtboxShape" type="CollisionShape2D" parent="Hurtbox"]
+shape = SubResource("CapsuleShape2D_hurtbox")
+position = Vector2(0, -26)

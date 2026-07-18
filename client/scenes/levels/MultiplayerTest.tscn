@@ -1,0 +1,147 @@
+[gd_scene load_steps=4 format=3 uid="uid://multiplayer_test"]
+
+[ext_resource type="PackedScene" path="res://scenes/world/BouncePad.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/MovingPlatform.tscn" id="2"]
+
+[sub_resource type="RectangleShape2D" id="floor_shape"]
+size = Vector2(2400, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_shape"]
+size = Vector2(30, 600)
+
+; ── Root: Node2D — MultiplayerTest ───────────────────────────────────────────
+[node name="MultiplayerTest" type="Node2D"]
+
+; ── Camera ───────────────────────────────────────────────────────────────────
+[node name="LumoraCamera" type="Camera2D" parent="."]
+zoom = Vector2(1.0, 1.0)
+
+; ── Parallax sky ─────────────────────────────────────────────────────────────
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="SkyLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.08, 0.05)
+
+[node name="SkyRect" type="ColorRect" parent="ParallaxBackground/SkyLayer"]
+color = Color(0.05, 0.04, 0.12, 1)
+size = Vector2(3000, 1800)
+position = Vector2(-1500, -900)
+
+; ── World static geometry ─────────────────────────────────────────────────────
+[node name="World" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Floor" type="CollisionShape2D" parent="World"]
+shape = SubResource("floor_shape")
+position = Vector2(0, 400)
+
+[node name="FloorVisual" type="ColorRect" parent="World"]
+color = Color(0.25, 0.2, 0.4, 1.0)
+size = Vector2(2400, 40)
+position = Vector2(-1200, 380)
+
+[node name="WallLeft" type="CollisionShape2D" parent="World"]
+shape = SubResource("wall_shape")
+position = Vector2(-600, 100)
+
+[node name="WallRight" type="CollisionShape2D" parent="World"]
+shape = SubResource("wall_shape")
+position = Vector2(600, 100)
+
+; ── Moving platforms ─────────────────────────────────────────────────────────
+[node name="MovingPlatform1" parent="." instance=ExtResource("2")]
+position = Vector2(-250, -100)
+waypoints = [Vector2(-250, -100), Vector2(250, -100)]
+speed = 75.0
+
+[node name="MovingPlatform2" parent="." instance=ExtResource("2")]
+position = Vector2(0, 150)
+waypoints = [Vector2(0, 150), Vector2(0, -50)]
+speed = 60.0
+
+; ── Bounce pads ──────────────────────────────────────────────────────────────
+[node name="BouncePad1" parent="." instance=ExtResource("3")]
+position = Vector2(-300, 390)
+
+[node name="BouncePad2" parent="." instance=ExtResource("3")]
+position = Vector2(300, 390)
+bounce_direction = Vector2(-0.2, -1.0)
+
+; ── Spawn points (NetworkedSpawner reads these) ───────────────────────────────
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Spawn1" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-300, 300)
+
+[node name="Spawn2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-150, 300)
+
+[node name="Spawn3" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0, 300)
+
+[node name="Spawn4" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(150, 300)
+
+[node name="Spawn5" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(300, 300)
+
+[node name="Spawn6" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(-300, 150)
+
+[node name="Spawn7" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(0, 150)
+
+[node name="Spawn8" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(300, 150)
+
+; ── HUD placeholder (attached by Scene script in Phase 5) ────────────────────
+[node name="HUDLayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="PingLabel" type="Label" parent="HUDLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 0.0
+anchor_right = 1.0
+anchor_bottom = 0.0
+offset_left = -120.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = 28.0
+text = "Ping: --ms"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.8, 0.8, 0.8, 1.0)
+horizontal_alignment = 2
+
+[node name="RoomCodeLabel" type="Label" parent="HUDLayer"]
+anchors_preset = 2
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 28.0
+text = "Room: ------"
+theme_override_font_sizes/font_size = 13
+
+[node name="PlayerCountLabel" type="Label" parent="HUDLayer"]
+anchors_preset = 2
+offset_left = 8.0
+offset_top = 28.0
+offset_right = 200.0
+offset_bottom = 48.0
+text = "Players: 0/8"
+theme_override_font_sizes/font_size = 13
+
+[node name="ReconcileDebug" type="Label" parent="HUDLayer"]
+anchors_preset = 2
+offset_left = 8.0
+offset_top = 48.0
+offset_right = 250.0
+offset_bottom = 68.0
+text = "Recon: --"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.6, 1.0, 0.6, 1.0)

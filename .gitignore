@@ -1,0 +1,79 @@
+# ==============================================================================
+# LUMORA - Git Ignore Configurations
+# Covers Node.js backend, Godot 4 client, general OS, and IDE configuration files
+# ==============================================================================
+
+# --- Node.js Backend (server/) ---
+server/node_modules/
+server/jspm_packages/
+server/web_modules/
+server/out/
+server/dist/
+server/.next/
+server/.nuxt/
+server/build/
+server/server-build/
+server/.env
+server/.env.local
+server/.env.development.local
+server/.env.test.local
+server/.env.production.local
+server/npm-debug.log*
+server/yarn-debug.log*
+server/yarn-error.log*
+server/.pnpm-debug.log*
+server/.eslintcache
+server/.stylelintcache
+server/coverage/
+server/.nyc_output/
+server/.nodemon/
+server/logs/
+server/*.log
+
+# --- Godot 4 Client (client/) ---
+# Godot-specific local directory containing cache, imported assets, and metadata
+client/.godot/
+# Godot 3.x import directory (for safety/compatibility)
+client/.import/
+# Mono-specific directories if C# is utilized
+client/.mono/
+client/mono_crash/
+# Exported binaries / build directories (standard paths)
+client/builds/
+client/export/
+client/dist/
+# Godot auto-generated translations
+client/*.translation
+# Godot temporary files
+client/*.tmp
+# Specific Godot local setting overrides
+client/override.cfg
+
+# --- General / OS / Editor ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+[Dd]esktop.ini
+
+# IDEs and Text Editors
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Root temporary/log files
+*.log
+tmp/
+temp/

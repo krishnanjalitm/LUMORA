@@ -1,0 +1,109 @@
+[gd_scene load_steps=2 format=3 uid="uid://room_browser_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/RoomBrowserScreen.gd" id="1"]
+
+[node name="RoomBrowserScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.05
+anchor_top = 0.04
+anchor_right = 0.95
+anchor_bottom = 0.96
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="MatchmakeBtn" type="Button" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -160.0
+offset_bottom = 36.0
+text = "⚡ Quick Match"
+
+[node name="StatusLabel" type="Label" parent="Panel"]
+anchor_left = 0.3
+anchor_right = 0.7
+offset_bottom = 36.0
+horizontal_alignment = 1
+
+[node name="TabContainer" type="TabContainer" parent="Panel"]
+offset_left = 0.0
+offset_top = 46.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -8.0
+
+[node name="Browse" type="VBoxContainer" parent="Panel/TabContainer"]
+
+[node name="Header" type="HBoxContainer" parent="Panel/TabContainer/Browse"]
+
+[node name="HeaderLabel" type="Label" parent="Panel/TabContainer/Browse/Header"]
+text = "Public Rooms"
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+
+[node name="RefreshBtn" type="Button" parent="Panel/TabContainer/Browse/Header"]
+text = "↻ Refresh"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel/TabContainer/Browse"]
+size_flags_vertical = 3
+
+[node name="RoomList" type="VBoxContainer" parent="Panel/TabContainer/Browse/ScrollContainer"]
+size_flags_horizontal = 3
+
+[node name="JoinCode" type="VBoxContainer" parent="Panel/TabContainer"]
+
+[node name="JoinTitle" type="Label" parent="Panel/TabContainer/JoinCode"]
+text = "Join by Room Code"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="CodeBox" type="HBoxContainer" parent="Panel/TabContainer/JoinCode"]
+alignment = 1
+
+[node name="CodeEdit" type="LineEdit" parent="Panel/TabContainer/JoinCode/CodeBox"]
+custom_minimum_size = Vector2(220, 0)
+placeholder_text = "Enter code (e.g. XK7F2)"
+max_length = 8
+
+[node name="JoinBtn" type="Button" parent="Panel/TabContainer/JoinCode/CodeBox"]
+text = "JOIN"
+
+[node name="Create" type="VBoxContainer" parent="Panel/TabContainer"]
+
+[node name="CreateTitle" type="Label" parent="Panel/TabContainer/Create"]
+text = "Create a Room"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Form" type="VBoxContainer" parent="Panel/TabContainer/Create"]
+
+[node name="ModeRow" type="HBoxContainer" parent="Panel/TabContainer/Create/Form"]
+[node name="ModeLabel" type="Label" parent="Panel/TabContainer/Create/Form/ModeRow"]
+text = "Game Mode:"
+custom_minimum_size = Vector2(160, 0)
+[node name="ModeSelect" type="OptionButton" parent="Panel/TabContainer/Create/Form/ModeRow"]
+size_flags_horizontal = 3
+
+[node name="MapRow" type="HBoxContainer" parent="Panel/TabContainer/Create/Form"]
+[node name="MapLabel" type="Label" parent="Panel/TabContainer/Create/Form/MapRow"]
+text = "Map:"
+custom_minimum_size = Vector2(160, 0)
+[node name="MapSelect" type="OptionButton" parent="Panel/TabContainer/Create/Form/MapRow"]
+size_flags_horizontal = 3
+
+[node name="PrivateRow" type="HBoxContainer" parent="Panel/TabContainer/Create/Form"]
+[node name="PrivateLabel" type="Label" parent="Panel/TabContainer/Create/Form/PrivateRow"]
+text = "Private Room:"
+custom_minimum_size = Vector2(160, 0)
+[node name="PrivateCheck" type="CheckBox" parent="Panel/TabContainer/Create/Form/PrivateRow"]
+
+[node name="CreateBtn" type="Button" parent="Panel/TabContainer/Create"]
+text = "✦ CREATE ROOM"
+theme_override_font_sizes/font_size = 16

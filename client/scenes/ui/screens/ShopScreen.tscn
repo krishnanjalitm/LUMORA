@@ -1,0 +1,114 @@
+[gd_scene load_steps=2 format=3 uid="uid://shop_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/ShopScreen.gd" id="1"]
+
+[node name="ShopScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.04
+anchor_top = 0.04
+anchor_right = 0.96
+anchor_bottom = 0.96
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="CurrencyBar" type="HBoxContainer" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_bottom = 36.0
+
+[node name="CoinsLabel" type="Label" parent="Panel/CurrencyBar"]
+text = "🪙 0"
+add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+
+[node name="Sep" type="Label" parent="Panel/CurrencyBar"]
+text = "  |  "
+
+[node name="CrystalsLabel" type="Label" parent="Panel/CurrencyBar"]
+text = "💎 0"
+add_theme_color_override("font_color", Color(0.5, 0.85, 1.0))
+
+[node name="LoadingLabel" type="Label" parent="Panel"]
+anchor_left = 0.3
+anchor_right = 0.7
+offset_top = 40.0
+offset_bottom = 70.0
+horizontal_alignment = 1
+text = "Loading shop…"
+
+[node name="FeaturedRow" type="VBoxContainer" parent="Panel"]
+offset_left = 8.0
+offset_top = 46.0
+anchor_right = 1.0
+offset_right = -280.0
+offset_bottom = 240.0
+
+[node name="FeaturedTitle" type="Label" parent="Panel/FeaturedRow"]
+text = "✦ Featured"
+theme_override_font_sizes/font_size = 16
+
+[node name="Items" type="HBoxContainer" parent="Panel/FeaturedRow"]
+
+[node name="Catalogue" type="VBoxContainer" parent="Panel"]
+offset_left = 8.0
+offset_top = 248.0
+anchor_right = 1.0
+offset_right = -280.0
+anchor_bottom = 1.0
+offset_bottom = -8.0
+
+[node name="CatTitle" type="Label" parent="Panel/Catalogue"]
+text = "All Items"
+theme_override_font_sizes/font_size = 16
+
+[node name="FilterBar" type="HBoxContainer" parent="Panel/Catalogue"]
+[node name="FilterLabel" type="Label" parent="Panel/Catalogue/FilterBar"]
+text = "Category:"
+[node name="CategoryFilter" type="OptionButton" parent="Panel/Catalogue/FilterBar"]
+
+[node name="Scroll" type="ScrollContainer" parent="Panel/Catalogue"]
+size_flags_vertical = 3
+[node name="List" type="VBoxContainer" parent="Panel/Catalogue/Scroll"]
+size_flags_horizontal = 3
+
+[node name="DetailPanel" type="PanelContainer" parent="Panel"]
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 0.0
+anchor_bottom = 1.0
+offset_left = -272.0
+offset_top = 46.0
+offset_right = -8.0
+offset_bottom = -8.0
+visible = false
+
+[node name="VBox" type="VBoxContainer" parent="Panel/DetailPanel"]
+
+[node name="Name" type="Label" parent="Panel/DetailPanel/VBox"]
+text = "Item"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="Price" type="Label" parent="Panel/DetailPanel/VBox"]
+text = "🪙 0"
+horizontal_alignment = 1
+add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+
+[node name="Desc" type="Label" parent="Panel/DetailPanel/VBox"]
+text = "A cosmetic item."
+add_theme_color_override("font_color", Color(0.65, 0.7, 0.8))
+autowrap_mode = 3
+size_flags_vertical = 3
+
+[node name="BuyBtn" type="Button" parent="Panel/DetailPanel/VBox"]
+text = "BUY NOW"
+custom_minimum_size = Vector2(0, 48)
+theme_override_font_sizes/font_size = 16

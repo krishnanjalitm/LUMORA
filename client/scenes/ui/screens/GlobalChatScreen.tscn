@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3 uid="uid://global_chat_screen"]
+
+[ext_resource type="Script" path="res://scripts/ui/screens/GlobalChatScreen.gd" id="1"]
+
+[node name="GlobalChatScreen" type="Control"]
+script = ExtResource("1")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchor_left = 0.15
+anchor_top = 0.06
+anchor_right = 0.85
+anchor_bottom = 0.96
+
+[node name="BackBtn" type="Button" parent="Panel"]
+offset_right = 80.0
+offset_bottom = 36.0
+text = "← Back"
+
+[node name="Header" type="HBoxContainer" parent="Panel"]
+offset_left = 88.0
+offset_top = 6.0
+anchor_right = 1.0
+offset_bottom = 36.0
+
+[node name="OnlineCount" type="Label" parent="Panel/Header"]
+text = "🌐 0 online"
+add_theme_color_override("font_color", Color(0.5, 0.85, 1.0))
+
+[node name="Tabs" type="TabContainer" parent="Panel"]
+offset_left = 0.0
+offset_top = 44.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -60.0
+
+[node name="CurrentTab" type="VBoxContainer" parent="Panel/Tabs"]
+[node name="Scroll" type="ScrollContainer" parent="Panel/Tabs/CurrentTab"]
+size_flags_vertical = 3
+[node name="Messages" type="VBoxContainer" parent="Panel/Tabs/CurrentTab/Scroll"]
+size_flags_horizontal = 3
+
+[node name="InputRow" type="HBoxContainer" parent="Panel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_top = -54.0
+offset_bottom = -8.0
+
+[node name="EmojiBtn" type="Button" parent="Panel/InputRow"]
+custom_minimum_size = Vector2(38, 0)
+text = "😊"
+
+[node name="ChatInput" type="LineEdit" parent="Panel/InputRow"]
+size_flags_horizontal = 3
+placeholder_text = "Say something to the world…"
+max_length = 200
+
+[node name="SendBtn" type="Button" parent="Panel/InputRow"]
+text = "Send"
+custom_minimum_size = Vector2(70, 0)
+
+[node name="EmojiPanel" type="GridContainer" parent="Panel"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+anchor_right = 1.0
+offset_top = -220.0
+offset_bottom = -60.0
+visible = false
