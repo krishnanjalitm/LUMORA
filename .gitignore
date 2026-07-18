@@ -29,6 +29,7 @@ server/.nyc_output/
 server/.nodemon/
 server/logs/
 server/*.log
+server/preload.js
 
 # --- Godot 4 Client (client/) ---
 # Godot-specific local directory containing cache, imported assets, and metadata
